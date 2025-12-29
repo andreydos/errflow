@@ -1,0 +1,99 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  body {
+    @apply bg-midnight-950 text-gray-100 antialiased;
+    background-image: 
+      radial-gradient(ellipse at 20% 0%, rgba(97, 113, 242, 0.15) 0%, transparent 50%),
+      radial-gradient(ellipse at 80% 100%, rgba(249, 115, 22, 0.1) 0%, transparent 50%);
+    min-height: 100vh;
+  }
+}
+
+@layer components {
+  .panel {
+    @apply bg-midnight-900/60 backdrop-blur-sm border border-midnight-700/50 rounded-xl p-6;
+    box-shadow: 
+      0 4px 6px -1px rgba(0, 0, 0, 0.3),
+      0 2px 4px -2px rgba(0, 0, 0, 0.2),
+      inset 0 1px 0 rgba(255, 255, 255, 0.05);
+  }
+  
+  .btn {
+    @apply px-4 py-2.5 rounded-lg font-medium transition-all duration-200;
+    @apply focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-offset-midnight-950;
+  }
+  
+  .btn-error {
+    @apply bg-gradient-to-br from-red-500 to-red-600 text-white;
+    @apply hover:from-red-400 hover:to-red-500 hover:shadow-lg hover:shadow-red-500/25;
+    @apply focus:ring-red-500;
+    @apply active:scale-[0.98];
+  }
+  
+  .btn-warning {
+    @apply bg-gradient-to-br from-amber-500 to-orange-600 text-white;
+    @apply hover:from-amber-400 hover:to-orange-500 hover:shadow-lg hover:shadow-orange-500/25;
+    @apply focus:ring-orange-500;
+    @apply active:scale-[0.98];
+  }
+  
+  .btn-info {
+    @apply bg-gradient-to-br from-blue-500 to-indigo-600 text-white;
+    @apply hover:from-blue-400 hover:to-indigo-500 hover:shadow-lg hover:shadow-blue-500/25;
+    @apply focus:ring-blue-500;
+    @apply active:scale-[0.98];
+  }
+  
+  .input-field {
+    @apply w-full px-4 py-2.5 rounded-lg;
+    @apply bg-midnight-950/80 border border-midnight-700/70;
+    @apply text-gray-100 placeholder-gray-500;
+    @apply focus:outline-none focus:border-midnight-500 focus:ring-1 focus:ring-midnight-500;
+    @apply transition-colors duration-200;
+  }
+  
+  .label {
+    @apply block text-sm font-medium text-gray-400 mb-1.5;
+  }
+  
+  .toggle {
+    @apply relative inline-flex h-6 w-11 items-center rounded-full transition-colors duration-200;
+    @apply focus:outline-none focus:ring-2 focus:ring-midnight-500 focus:ring-offset-2 focus:ring-offset-midnight-950;
+  }
+  
+  .toggle-enabled {
+    @apply bg-gradient-to-r from-emerald-500 to-green-600;
+  }
+  
+  .toggle-disabled {
+    @apply bg-midnight-700;
+  }
+  
+  .toggle-knob {
+    @apply inline-block h-4 w-4 transform rounded-full bg-white shadow-lg transition-transform duration-200;
+  }
+  
+  .code-block {
+    @apply font-mono text-xs bg-midnight-950/80 rounded-lg p-4 overflow-auto;
+    @apply border border-midnight-800/50;
+  }
+  
+  .breadcrumb-item {
+    @apply flex items-start gap-3 py-2 px-3 rounded-lg;
+    @apply bg-midnight-950/50 border border-midnight-800/30;
+  }
+}
+
+@layer utilities {
+  .text-gradient {
+    @apply bg-clip-text text-transparent bg-gradient-to-r from-midnight-400 via-ember-400 to-midnight-400;
+  }
+  
+  .animate-pulse-slow {
+    animation: pulse 3s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+  }
+}
+

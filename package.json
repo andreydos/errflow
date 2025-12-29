@@ -1,0 +1,38 @@
+{
+  "name": "errflow-js",
+  "version": "0.1.0",
+  "description": "Lightweight JavaScript and React error tracking client for Errflow",
+  "type": "module",
+  "main": "dist/errflow.js",
+  "module": "dist/errflow.js",
+  "exports": {
+    ".": {
+      "import": "./dist/errflow.js"
+    }
+  },
+  "files": [
+    "dist",
+    "src"
+  ],
+  "scripts": {
+    "build": "vite build",
+    "dev": "vite build --watch"
+  },
+  "keywords": [
+    "error",
+    "tracking",
+    "monitoring",
+    "react",
+    "javascript",
+    "errflow"
+  ],
+  "author": "",
+  "license": "MIT",
+  "devDependencies": {
+    "vite": "^5.4.11"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  }
+}
+
