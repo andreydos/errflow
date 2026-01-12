@@ -24,10 +24,16 @@
     "monitoring",
     "react",
     "javascript",
-    "errflow"
+    "errflow",
+    "error-tracking",
+    "sentry-alternative"
   ],
   "author": "",
   "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/andreydos/errflow-js.git"
+  },
   "devDependencies": {
     "vite": "^5.4.11"
   },

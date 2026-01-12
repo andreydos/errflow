@@ -52,6 +52,7 @@ export function createAutoInstrumentation(addBreadcrumb) {
 
 /**
  * Instrument click events on the document
+ * Only captures clicks on interactive elements (buttons, links, inputs, etc.)
  */
 function instrumentClicks(addBreadcrumb) {
   const handler = (event) => {
@@ -59,7 +60,7 @@ function instrumentClicks(addBreadcrumb) {
       const target = event.target;
       if (!target) return;
 
-      // Get element description
+      // Get element description (filters out non-interactive elements)
       const description = getElementDescription(target);
       if (description) {
         addBreadcrumb('ui.click', description);
@@ -78,6 +79,9 @@ function instrumentClicks(addBreadcrumb) {
 
 /**
  * Get a human-readable description of an element
+ * Returns null for non-interactive elements to reduce noise
+ * @param {HTMLElement} element - The clicked element
+ * @returns {string|null} Description or null if element should be ignored
  */
 function getElementDescription(element) {
   try {

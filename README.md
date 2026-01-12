@@ -1,13 +1,13 @@
 # errflow-js
 
-Lightweight JavaScript and React error tracking client for [Errflow](https://github.com/andreydos/errflow-server) - a self-hosted error monitoring backend.
+Lightweight JavaScript and React error tracking client for Errflow - a self-hosted error monitoring backend.
 
 ## What is Errflow?
 
 Errflow is a self-hosted error tracking system consisting of:
 
-1. **Errflow Server Backend** - A FastAPI server that ingests, stores, and manages error events
-2. **Errflow** (this package) - A lightweight client library for capturing JavaScript and React errors
+1. **Errflow Backend** - A FastAPI server that ingests, stores, and manages error events
+2. **errflow-js** (this package) - A lightweight client library for capturing JavaScript and React errors
 
 This client captures errors from your web application and sends them to your local Errflow backend over HTTP.
 
@@ -23,13 +23,13 @@ This client captures errors from your web application and sends them to your loc
 ## Installation
 
 ```bash
-npm install errflow
+npm install errflow-js
 ```
 
 Or link locally for development:
 
 ```bash
-cd errflow
+cd errflow-js
 npm install
 npm run build
 ```
@@ -37,7 +37,7 @@ npm run build
 ## Quick Start
 
 ```javascript
-import { createErrflowClient } from 'errflow';
+import { createErrflowClient } from 'errflow-js';
 
 // Create the client - this also attaches global error handlers
 const errflow = createErrflowClient({
@@ -210,11 +210,11 @@ The example app demonstrates all features of errflow-js with a visual interface.
 
 ```bash
 # In the errflow backend repository
-cd errflow
+cd errflow-backend
 uvicorn app.main:app --reload
 ```
 
-2. **Build the library**
+2. **Build the library** (optional - example uses local source)
 
 ```bash
 # In this repository
@@ -393,4 +393,8 @@ npm run dev
 ## License
 
 MIT
+
+---
+
+**Note:** This is a lightweight alternative to heavy error tracking SDKs. It focuses on simplicity and zero external dependencies while providing essential error tracking capabilities.
 

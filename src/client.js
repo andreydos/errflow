@@ -24,7 +24,7 @@ const DEFAULT_OPTIONS = {
   enabled: true,
   maxBreadcrumbs: 20,
   rateLimit: { maxEvents: 5, perSeconds: 10 },
-  autoBreadcrumbs: true  // Enable auto-instrumentation by default
+  autoBreadcrumbs: true  // Enable automatic breadcrumb capture
 };
 
 /**
@@ -274,6 +274,7 @@ export function createErrflowClient(options = {}) {
 
   /**
    * Initialize auto-instrumentation for breadcrumbs
+   * Captures clicks, navigation, HTTP requests, and console logs automatically
    */
   function initAutoInstrumentation() {
     if (!config.autoBreadcrumbs) return;
